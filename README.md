@@ -1,4 +1,39 @@
-# Sopsortering med Kotten
+# Sopsortering
+
+Sopsortering is a learning app for children on [Skolappar](https://www.skolappar.org).
+
+## Play it
+
+**https://sopsortering.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
+In the catalogue: https://www.skolappar.org/app/sopsortering
+
+> Kotten har varit i staden och handlat. En sak i taget står på bänken — dra den till rätt tunna: papper, plast eller mat. Sex saker, sedan fest. Tränar vad saker är gjorda av, återvinning och nya ord.
+
+## About Skolappar
+
+[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
+children, made by parents who build apps for their own children with their AI agents. The apps are open
+source: free to play, free to share and free to build on.
+
+## Build your own
+
+Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
+build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+
+Publish the app wherever you like:
+
+- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
+  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
+  pictures in Skolappar's style and AI of its own.
+- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+
+## Lgr22
+
+- Biologi årskurs 1–3, Material och ämnen: ”Hur material kan sorteras efter några egenskaper, till exempel utseende, om de är magnetiska och om de flyter eller sjunker i vatten. Hur materialen kan återvinnas.” (BI.1-3.4.1)
+- Geografi årskurs 1–3, Att leva i världen: ”Miljöfrågor utifrån elevens vardag, till exempel frågor om trafik, energi och livsmedel.” (GE.1-3.3.1)
+- Svenska årskurs 1–3, Språkbruk: ”Ord och begrepp för att på ett varierat sätt uttrycka känslor, kunskaper och åsikter.” (SV.1-3.4.2)
+
+## About this app
 
 Kotten har varit i staden och handlat. En sak i taget står på bänken — mjölkkartong,
 tidning, plastflaska, bananskal — och barnet drar den till rätt tunna: **papper**,
@@ -34,3 +69,7 @@ En sida, ingen server, inga beroenden. `index.html` + `app.js` (canvas), `kotten
 
 Testkrok: `window.__ss` med `state()`, `start()`, `svar(i)`, `dra(i)`, `svaraFest(i, tunna)`,
 `festItem(i)`, `layout()` och `errs()`.
+
+## License
+
+MIT – free to use, share and change. See [LICENSE](LICENSE).
