@@ -154,9 +154,10 @@
       hillTop: hillTop,
       itemX: W / 2, itemY: hillTop, itemS: itemS,
       hillW: Math.min(W * 0.42, itemS * 2.1),
-      kw: clamp(binW * 0.46, 55, 115),
-      kx: bins[2].x + bins[2].w * 0.5,
-      ky: binTop - binH * 0.13,
+      /* Kotten stands whole on the food bin's lid, at the size Skolappar's guide gives for the youngest */
+      kw: clamp(binW * 0.5, 76, 115),
+      kx: bins[2].x + bins[2].w * 0.64,
+      ky: binTop - binH * 0.20 - 5,
       starR: clamp(Math.min(W, H) * 0.017, 7.5, 13)
     };
     /* högtalaren: uppläsningen kan höras igen (till vänster om stjärnorna) */
@@ -1076,9 +1077,9 @@
       }
     }
 
-    drawKotten(t);
-
     for (var i = 0; i < 3; i++) drawTunna(i, t);
+
+    drawKotten(t);
 
     if (G.drag) drawSak(G.drag.typ, G.drag.x, G.drag.y, G.drag.s * 1.05, false);
     drawFlyg();
