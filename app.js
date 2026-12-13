@@ -163,6 +163,12 @@
     /* högtalaren: uppläsningen kan höras igen (till vänster om stjärnorna) */
     var spkR = clamp(topBar * 0.30, 14, 22);
     L.spk = { x: W - 14 - L.starR - 5 * (L.starR * 2.5) - spkR * 2.0, y: topBar * 0.52, r: spkR };
+    /* smal telefon: rubriken når fram till högtalaren – då står den under stjärnorna */
+    ctx.font = '800 ' + Math.round(clamp(W * 0.045, 17, 30)) + 'px "Trebuchet MS", ui-rounded, system-ui, sans-serif';
+    if (W / 2 + ctx.measureText('Sortera soporna').width / 2 + 8 > L.spk.x - spkR) {
+      L.spk.x = W - 14 - spkR;
+      L.spk.y = 18 + L.starR * 1.2 + spkR + 10;
+    }
     if (G.fas === 'spel' || G.fas === 'fest') {
       placeraItem();
     }
@@ -917,7 +923,12 @@
 
     if (G.fas === 'spel' || G.fas === 'fest') {
       var pw = Math.min(W - 24, 330);
-      textFit('Sortera soporna', W / 2, Math.max(22, L.topBar * 0.30), pw, Math.round(clamp(W * 0.045, 17, 30)), COL.ink, 800);
+      /* smal telefon: rubriken går inte in i stjärnorna (och inte i Kottens hörn uppe till vänster) */
+      var tFs = Math.round(clamp(W * 0.045, 17, 30)), tCx = W / 2, tPw = pw;
+      ctx.font = '800 ' + tFs + 'px "Trebuchet MS", ui-rounded, system-ui, sans-serif';
+      var tW = ctx.measureText('Sortera soporna').width, starsLeft = x0 - r - 8;
+      if (tCx + tW / 2 > starsLeft) { tPw = Math.max(60, starsLeft - 84); tCx = 84 + Math.min(tW, tPw) / 2; }
+      textFit('Sortera soporna', tCx, Math.max(22, L.topBar * 0.30), tPw, tFs, COL.ink, 800);
       if (G.fas === 'fest') {
         var kvarF = G.fest.length + (G.item ? 1 : 0);
         var festTxt = G.festKlar ? 'Allt sorterat!' : (kvarF + ' saker kvar — dra dem till tunnorna');
@@ -946,17 +957,20 @@
     ctx.restore();
 
     var pw = Math.min(W - 32, 580), ph = Math.min(H * 0.80, 470);
+    /* tunnorna, knappen och BÖRJA-skylten ryms under varandra inne i rutan */
+    var n = 3, bw = Math.min(pw * 0.20, 96, H * 0.11), bh = bw * 1.25;
+    var r = clamp(Math.min(W, H) * 0.072, 34, 58);
+    ph = Math.min(H - 24, Math.max(ph, (bh + r * 2.41 + 46) / 0.54));
     var px = W / 2 - pw / 2, py = H * 0.5 - ph / 2 - H * 0.01;
     rr(px + 6, py + 10, pw, ph, 30, 'rgba(30,46,40,0.22)');
     rr(px, py, pw, ph, 30, COL.cream);
     rr(px + 8, py + 8, pw - 16, ph - 16, 24, 'rgba(255,255,255,0.55)');
 
-    textFit('Sopsorteringen', W / 2, py + ph * 0.13, pw - 40, Math.round(pw * 0.115), COL.ink, 800);
-    textFit('Kotten har handlat i staden.', W / 2, py + ph * 0.255, pw - 46, Math.round(pw * 0.046), COL.muted, 700);
-    textFit('Dra varje sak till rätt tunna.', W / 2, py + ph * 0.335, pw - 46, Math.round(pw * 0.046), COL.muted, 700);
+    textFit('Sopsorteringen', W / 2, py + ph * 0.13, pw - 40, Math.round(Math.min(pw * 0.115, ph * 0.13)), COL.ink, 800);
+    textFit('Kotten har handlat i staden.', W / 2, py + ph * 0.255, pw - 46, Math.round(Math.min(pw * 0.046, ph * 0.055)), COL.muted, 700);
+    textFit('Dra varje sak till rätt tunna.', W / 2, py + ph * 0.335, pw - 46, Math.round(Math.min(pw * 0.046, ph * 0.055)), COL.muted, 700);
 
     /* tre små tunnor */
-    var n = 3, bw = Math.min(pw * 0.20, 96), bh = bw * 1.25;
     var bx0 = W / 2 - (n - 1) * (bw * 1.30) / 2;
     var by = py + ph * 0.46;
     for (var i = 0; i < n; i++) {
@@ -969,8 +983,7 @@
       textFit(SLAG[i].namn, x + bw / 2, by + bh * 0.78, bw - 10, Math.round(bw * 0.20), '#fffaf3', 800);
     }
 
-    var r = clamp(Math.min(W, H) * 0.072, 34, 58);
-    var cy = py + ph - r - Math.max(24, ph * 0.06);
+    var cy = by + bh + r * 1.25 + 6;
     var pul = 1 + 0.035 * Math.sin(t * 6.2);
     ctx.save();
     ctx.globalAlpha = 0.18; circ(W / 2, cy, r * 1.32 * pul, COL.mint); ctx.restore();
